@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 255 255 255;
+  --foreground: 17 24 39;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: rgb(var(--foreground));
+  background: rgb(var(--background));
+}
+
+.prose pre code {
+  counter-reset: line;
+}
+
+/* Minimal Prism token colors */
+.prose code[class*="language-"],
+.prose pre[class*="language-"] { color: #e2e8f0; background: transparent; }
+.prose .token.comment,.prose .token.prolog,.prose .token.doctype,.prose .token.cdata{color:#94a3b8}
+.prose .token.punctuation{color:#cbd5e1}
+.prose .namespace{opacity:.7}
+.prose .token.property,.prose .token.tag,.prose .token.constant,.prose .token.symbol,.prose .token.deleted{color:#fca5a5}
+.prose .token.boolean,.prose .token.number{color:#f9a8d4}
+.prose .token.selector,.prose .token.attr-name,.prose .token.string,.prose .token.char,.prose .token.builtin,.prose .token.inserted{color:#86efac}
+.prose .token.operator,.prose .token.entity,.prose .token.url,.prose .language-css .token.string,.prose .style .token.string,.prose .token.variable{color:#f1f5f9}
+.prose .token.atrule,.prose .token.attr-value,.prose .token.function,.prose .token.class-name{color:#93c5fd}
+.prose .token.keyword{color:#fdba74}
+.prose .token.regex,.prose .token.important{color:#fcd34d}
+.prose .token.important,.prose .token.bold{font-weight:bold}
+.prose .token.italic{font-style:italic}
+.prose .token.entity{cursor:help}
+
+/* Prism theme baseline tweaks for dark mode */
+.dark .prose code {
+  color: #e2e8f0;
+}

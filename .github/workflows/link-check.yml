@@ -1,0 +1,21 @@
+name: Link Check
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  lychee:
+    name: Check links in MDX/Markdown
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run lychee
+        uses: lycheeverse/lychee-action@v1.10.0
+        with:
+          args: >-
+            --no-progress --verbose --config ./lychee.toml
+            './**/*.md' './**/*.mdx'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

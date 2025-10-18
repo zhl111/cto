@@ -1,0 +1,7 @@
+exclude = [
+  "localhost",
+  "127.0.0.1",
+  "example.com"
+]
+# Consider 429 and 999 (LinkedIn) as success to avoid flaky failures
+accept = [200, 201, 202, 203, 204, 206, 301, 302, 303, 307, 308, 429, 999]
